@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VaaniGuard AI – Smart Voice Prosthesis</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#f5f9ff;color:#102a43}
+header{background:linear-gradient(135deg,#063b75,#0b7a5b);color:white;padding:42px 20px;text-align:center}
+header h1{margin:0;font-size:clamp(28px,5vw,48px)} header p{font-size:18px;margin:12px auto;max-width:800px}
+.container{max-width:1100px;margin:auto;padding:25px 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;border-radius:18px;padding:22px;box-shadow:0 5px 20px #00000012;border:1px solid #e2eaf2}
+.card h2{margin-top:0;color:#075b72}.metric{font-size:34px;font-weight:bold;color:#087f5b}
+.badge{display:inline-block;background:#dff7eb;color:#087f5b;padding:7px 12px;border-radius:20px;font-weight:bold}
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:20px 0}
+.step{background:#eaf3ff;border:2px solid #2774c6;border-radius:12px;padding:12px 15px;font-weight:bold}.arrow{font-size:22px}
+button{background:#087f5b;color:white;border:0;border-radius:10px;padding:12px 18px;font-size:16px;cursor:pointer}
+button:hover{opacity:.9}
+.alert{margin-top:15px;padding:14px;border-radius:10px;background:#fff8db;display:none}
+footer{text-align:center;padding:25px;color:#60758a}
+ul{line-height:1.8}
+</style>
+</head>
+<body>
+<header>
+<h1>VaaniGuard AI</h1>
+<p>Smart Self-Monitoring Voice Prosthesis for laryngectomy patients</p>
+<span class="badge">AI + IoT + Medical Electronics</span>
+</header>
+
+<div class="container">
+<section class="card">
+<h2>Project Overview</h2>
+<p>VaaniGuard AI is a proposed smart monitoring system that combines sensors, ESP32 processing, mobile connectivity, cloud storage and AI-assisted analysis to monitor voice-prosthesis parameters and provide alerts for patients and clinicians.</p>
+</section>
+
+<h2>System Flow</h2>
+<div class="flow">
+<div class="step">Patient</div><div class="arrow">→</div>
+<div class="step">Sensors</div><div class="arrow">→</div>
+<div class="step">ESP32</div><div class="arrow">→</div>
+<div class="step">Bluetooth / Wi-Fi</div><div class="arrow">→</div>
+<div class="step">Mobile App</div><div class="arrow">→</div>
+<div class="step">AI Analysis</div><div class="arrow">→</div>
+<div class="step">Doctor Dashboard</div>
+</div>
+
+<div class="grid">
+<div class="card"><h2>🎙️ MEMS Microphone</h2><p>Captures voice signals for quality analysis.</p></div>
+<div class="card"><h2>💨 Airflow Sensor</h2><p>Monitors airflow changes that may indicate blockage or leakage.</p></div>
+<div class="card"><h2>🌡️ Temperature Sensor</h2><p>Monitors temperature-related changes and supports risk assessment.</p></div>
+<div class="card"><h2>〰️ Vibration Sensor</h2><p>Measures speech-related vibrations.</p></div>
+</div>
+
+<h2>Live Demo Dashboard</h2>
+<div class="grid">
+<div class="card"><h3>Voice Health Score</h3><div class="metric" id="score">85%</div><p id="scoreText">Good</p></div>
+<div class="card"><h3>Prosthesis Status</h3><div class="metric">Normal</div><p>All monitored parameters are within the demo range.</p></div>
+<div class="card"><h3>Risk Level</h3><div class="metric" id="risk">Low</div><p>Demo prediction</p></div>
+</div>
+
+<div class="card">
+<h2>AI Analysis Engine</h2>
+<ul>
+<li>Speech quality analysis</li>
+<li>Blockage detection</li>
+<li>Leakage risk prediction</li>
+<li>Infection-risk alert support</li>
+<li>Recovery progress tracking</li>
+<li>Personalized therapy recommendation support</li>
+</ul>
+<button onclick="runDemo()">Run Monitoring Demo</button>
+<div class="alert" id="alert"></div>
+</div>
+
+<div class="card">
+<h2>Important Note</h2>
+<p><strong>Prototype/demo only:</strong> This website demonstrates the proposed VaaniGuard AI concept. It does not provide medical diagnosis and should not replace professional clinical assessment.</p>
+</div>
+</div>
+
+<footer>VaaniGuard AI • Smart Self-Monitoring Voice Prosthesis • Hackathon Prototype</footer>
+
+<script>
+function runDemo(){
+  const score=Math.floor(75+Math.random()*21);
+  document.getElementById("score").textContent=score+"%";
+  const alert=document.getElementById("alert");
+  const risk=document.getElementById("risk");
+  if(score>=85){
+    risk.textContent="Low";
+    alert.style.display="block";
+    alert.textContent="✓ Demo result: Parameters appear normal. Continue routine monitoring.";
+  }else if(score>=75){
+    risk.textContent="Moderate";
+    alert.style.display="block";
+    alert.textContent="⚠ Demo result: Voice quality changed. Consider checking the prosthesis and consulting a clinician if symptoms persist.";
+  }else{
+    risk.textContent="High";
+    alert.style.display="block";
+    alert.textContent="⚠ Demo result: Abnormal demo reading. Professional clinical assessment is recommended.";
+  }
+}
+</script>
+</body>
+</html>
